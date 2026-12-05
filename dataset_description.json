@@ -19,7 +19,7 @@
   "EthicsApprovals": [
     "The studies involving humans were approved by the Tulane University Human Research Protection Office. The study was approved by Tulane University’s Institutional Review Board."
   ],
-  "Version": "1.0.1",
+  "Version": "1.0.2",
   "HowToAcknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks.",
   "DatasetDOI": "10.82901/nemar.nm001137"
 }

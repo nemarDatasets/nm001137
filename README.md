@@ -4,38 +4,48 @@
 
 ## What this dataset is
 
-BIDS (raw) EEG dataset: Stroop and Simon tasks in Musicians and Non-Musicians EEG dataset. This deposit contains 35 participant(s); 78 EEG recording(s); task(s): recording, simon, simona, simonb, simonc, simond, simone, stroop, stroopa, stroopb, stroopc, stroopd. Source record: https://zenodo.org/doi/10.5281/zenodo.22553919.
-Dataset used in Velasquez et al., 2024 recording EEG activity in musicians and non-musicians during Stroop and Simon tasks.
+BIDS EEG dataset (`DatasetType`: `raw`) converted from the Zenodo record "Stroop and Simon tasks in Musicians and Non-Musicians EEG dataset" (https://doi.org/10.5281/zenodo.22553919, file `Raw_Files.zip`, CC-BY-4.0, retrieved 2026-12-05). The upstream record describes it as the data used in Velasquez et al., 2024: EEG recorded while musicians and non-musicians performed a visual Stroop task and a visual Simon task (BrainVision LiveAmp, 32 EEG channels plus 3 accelerometer channels, 500 Hz).
 
-This BIDS dataset contains 78 recordings (78 BrainVision) from 35 subject labels, 21.2 h of data in total (measured from the file headers).
+This tree holds 76 BrainVision recordings from 33 participant folders (`sub-101` to `sub-133`), 21.0 h in total (20.995 h, computed from the header values: data-file size divided by 35 channels x 4 bytes, times the 2 ms sampling interval). 41 recordings are Simon task and 35 are Stroop task. 31 participants have at least one Simon recording and 32 have at least one Stroop recording; `sub-114` has Simon only, and `sub-125` and `sub-133` have Stroop only.
 
+## Participants and subject labels
 
-## Citation and contact
+- `sub-<id>` is the three-digit participant id used in the upstream file names (`<Task><Letter>_<id>`, for example `simonA_109` becomes `sub-109`). There is one `sub-` label per upstream participant id, 101 to 133.
+- The paper (Velasquez et al., 2024, Front. Hum. Neurosci. 18:1384179, https://doi.org/10.3389/fnhum.2024.1384179, PMC11070544) states that 33 individuals took part initially, that 10 were eliminated for excessive EEG noise and missing data, and that the analysed sample was 23 (16 females, 7 males, age 19.2 +/- 1.5 years, range 18-25). This deposit contains all 33 participant ids present in the upstream archive. The upstream record does not say which 10 were excluded, so the 23 analysed participants cannot be identified from this deposit. (The upstream record's own README also speaks of 23 participants and 46 recordings; its archive holds more.)
+- `participants.tsv` lists the participant labels only. No age, sex or group information was added.
 
-Velasquez Vasquez, Miguel. "Stroop and Simon tasks in Musicians and Non-Musicians EEG dataset". https://zenodo.org/doi/10.5281/zenodo.22553919. This deposit is a signal-identical BIDS conversion of that release.
+## Task and acquisition labels
 
-## Source
-Upstream record: Stroop and Simon tasks in Musicians and Non-Musicians EEG dataset, https://doi.org/10.5281/zenodo.22553919 (CC-BY-4.0), retrieved 2026-12-05.
-Associated publication: https://doi.org/10.3389/fnhum.2024.1384179
+- `task-simon` and `task-stroop` come from the task word in the upstream file name. Upstream writes the word with inconsistent capitalisation (`Simon`, `simon`, `Stroop`, `stroop`); it is lower-cased here.
+- Upstream file names carry an optional letter A to E after the task word. The upstream README calls it the "Block" in its naming convention (`[Task][Block]_[SubjectID]`) but does not define what A to E denote. The letter is kept unchanged as the `acq-` entity (`acq-A` to `acq-E`); files whose upstream name has no letter have no `acq-` entity. No meaning beyond the upstream name should be read into it. In particular it is not a run order: 31 of the 33 participants have a single file per task, and those files hold 600 or more stimulus markers (the whole task, with one exception of 0 markers, see below), while the lettered files of `sub-101` and `sub-102`, the two participants with more than one file per task (8 and 9 recordings), hold 120 stimulus markers each (121 in one).
+- No `run-` or `ses-` entity is used, because the upstream names give no basis for one.
+- Recording lengths are as upstream and range from 2 s to 41 min. Two recordings contain no stimulus markers: `sub-133_task-stroop_acq-A` (2 s, which has no `events.tsv`) and `sub-114_task-simon_acq-B` (145 s).
 
-## What was converted
-- Every EEG/physiological recording in EDF, BDF, BrainVision or WFDB format found in the upstream record, one BIDS recording per upstream file. Subject, session, task and run labels come from the upstream file and folder names.
-- BrainVision files (header, marker and data file) are copied unmodified apart from file renaming and the references between the three files; the markers are also listed in `events.tsv`.
+## What was changed relative to the upstream files
 
-- The free-text `[Comment]` block of the BrainVision headers (amplifier set-up and impedance table, which the NEMAR identifier screen flags as possible names) was replaced by a one-line note in all 78 headers; channel table, markers and data are unchanged.
+- Files were renamed to BIDS names. The EEG data files (`.eeg`) are byte-identical to the upstream files (checked by SHA-256).
+- In every `.vhdr` and `.vmrk` the `DataFile=` and `MarkerFile=` lines point to the renamed files, and line endings were converted from CRLF to LF.
+- The free-text `[Comment]` block of every `.vhdr` (amplifier set-up, impedance table, device serial numbers and the recording time of day) was emptied; no replacement text was written. Channel table, sampling interval and all other header lines are unchanged.
+- The date and time stored in each `New Segment` marker of every `.vmrk` (111 markers in 76 files) was replaced by 1900-01-01 00:00:00 plus the original time offset from the first segment of the same file, so the original recording dates are not present while the spacing between segments is kept. All other markers are unchanged.
+- `events.tsv` lists every marker of the matching `.vmrk` except the first (the start of the recording); 75 of the 76 recordings have one. `scans.tsv` has no acquisition times (`n/a`).
 
 ## What was left out
-Everything that is not a raw recording: stimulus files, analysis code, derived or preprocessed data, documents, spreadsheets and archives. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.
 
-## Conversion
+- Two upstream recordings with the id 999 (`Simon999` and `StroopA_999`, 0.17 h together). The id lies outside the range 101-133 used by every other recording and the upstream record does not describe these recordings. They cannot be attributed to a participant of the study and are not part of this deposit; the earlier release 1.0.1 and the repository history still contain them.
+- The upstream behavioural and questionnaire table (`Beh_Musicianship_Simon&Stroop.csv`), the musician / non-musician classification table (`mus_code_tab.csv`) and the upstream `README.md`. See the upstream record for them.
+- Stimulus files and analysis code: the upstream archive contains none.
 
-Packaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars without altering the underlying signal values. Sidecar sampling frequency: 500.0 Hz.
+## Citation and source
 
-## Licence and ethics status (2026-12-05)
+Velasquez Vasquez, Miguel. "Stroop and Simon tasks in Musicians and Non-Musicians EEG dataset". https://doi.org/10.5281/zenodo.22553919.
 
-- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).
-- Ethics approvals recorded in dataset_description.json: The studies involving humans were approved by the Tulane University Human Research Protection Office. The study was approved by Tulane University’s Institutional Review Board.
+Associated publication: Velasquez MA, Winston JL, Sur S, Yurgil K, Upman AE, Wroblewski SR, Huddle A, Colombo PJ (2024). Music training is related to late ERP modulation and enhanced performance during Simon task but not Stroop task. Front. Hum. Neurosci. 18:1384179. https://doi.org/10.3389/fnhum.2024.1384179
 
-## At a glance
+## Licence and ethics
 
-- 35 participant(s); 78 EEG recording(s); task(s): recording, simon, simona, simonb, simonc, simond, simone, stroop, stroopa, stroopb, stroopc, stroopd; device (sidecar): Brain Products; sampling 500.0 Hz (conversion is signal-identical; details in Conversion above).
+- Licence: CC-BY-4.0, as stated by the source record.
+- Ethics approval as recorded in `dataset_description.json`: "The studies involving humans were approved by the Tulane University Human Research Protection Office. The study was approved by Tulane University's Institutional Review Board." (both sentences are from the associated publication)
+
+## Version history
+
+See `CHANGES`.
