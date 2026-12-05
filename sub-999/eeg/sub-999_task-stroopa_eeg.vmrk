@@ -1,0 +1,66 @@
+Brain Vision Data Exchange Marker File, Version 1.0
+
+[Common Infos]
+Codepage=UTF-8
+DataFile=sub-999_task-stroopa_eeg.eeg
+
+[Marker Infos]
+; Each entry: Mk<Marker number>=<Type>,<Description>,<Position in data points>,
+; <Size in data points>, <Channel number (0 = marker is related to all channels)>
+; Fields are delimited by commas, some fields might be omitted (empty).
+; Commas in type or description text are coded as "\1".
+Mk1=New Segment,,1,1,0,19000101000000000000
+Mk2=Stimulus,S  1,4828,1,0
+Mk3=Stimulus,S  1,6433,1,0
+Mk4=Response,R  2,6542,1,0
+Mk5=Stimulus,S  1,7162,1,0
+Mk6=Stimulus,S  1,8766,1,0
+Mk7=Response,R  2,8844,1,0
+Mk8=Stimulus,S  1,9450,1,0
+Mk9=Response,R  2,9494,1,0
+Mk10=Stimulus,S  2,10103,1,0
+Mk11=Stimulus,S  1,11707,1,0
+Mk12=Response,R  1,11840,1,0
+Mk13=Stimulus,S  1,12446,1,0
+Mk14=Response,R  2,13355,1,0
+Mk15=Stimulus,S  2,13960,1,0
+Mk16=Stimulus,S  1,15564,1,0
+Mk17=Response,R  1,16221,1,0
+Mk18=Stimulus,S  1,16828,1,0
+Mk19=Response,R  1,17388,1,0
+Mk20=Stimulus,S  1,17995,1,0
+Mk21=Response,R  1,18270,1,0
+Mk22=Stimulus,S  1,18877,1,0
+Mk23=Stimulus,S  2,20481,1,0
+Mk24=Response,R  2,20607,1,0
+Mk25=Stimulus,S  1,21214,1,0
+Mk26=Response,R  2,21584,1,0
+Mk27=Stimulus,S  1,22189,1,0
+Mk28=Response,R  1,22914,1,0
+Mk29=Stimulus,S  1,23519,1,0
+Mk30=Response,R  2,24266,1,0
+Mk31=Stimulus,S  1,24873,1,0
+Mk32=Response,R  1,25238,1,0
+Mk33=Stimulus,S  1,25846,1,0
+Mk34=Response,R  1,26088,1,0
+Mk35=Stimulus,S  1,26693,1,0
+Mk36=Response,R  1,27270,1,0
+Mk37=Stimulus,S  1,27877,1,0
+Mk38=Response,R  1,28441,1,0
+Mk39=Stimulus,S  2,29047,1,0
+Mk40=Response,R  1,29394,1,0
+Mk41=Stimulus,S  1,30002,1,0
+Mk42=Response,R  1,30282,1,0
+Mk43=Stimulus,S  1,30887,1,0
+Mk44=Response,R  1,31287,1,0
+Mk45=Stimulus,S  1,31894,1,0
+Mk46=Response,R  1,32566,1,0
+Mk47=Stimulus,S  1,33172,1,0
+Mk48=Response,R  1,33692,1,0
+Mk49=Stimulus,S  2,34297,1,0
+Mk50=Response,R  1,34890,1,0
+Mk51=Stimulus,S  1,35495,1,0
+Mk52=Response,R  1,35925,1,0
+Mk53=Stimulus,S  1,36533,1,0
+Mk54=Stimulus,S  1,38137,1,0
+Mk55=Response,R  1,38514,1,0

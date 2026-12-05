@@ -1,0 +1,24 @@
+{
+  "Name": "Stroop and Simon tasks in Musicians and Non-Musicians EEG dataset",
+  "BIDSVersion": "1.10.0",
+  "DatasetType": "raw",
+  "License": "CC-BY-4.0",
+  "Authors": [
+    "Velasquez Vasquez, Miguel"
+  ],
+  "SourceDatasets": [
+    {
+      "DOI": "10.5281/zenodo.22553919",
+      "URL": "https://zenodo.org/doi/10.5281/zenodo.22553919"
+    }
+  ],
+  "ReferencesAndLinks": [
+    "https://doi.org/10.3389/fnhum.2024.1384179",
+    "https://zenodo.org/doi/10.5281/zenodo.22553919"
+  ],
+  "EthicsApprovals": [
+    "The studies involving humans were approved by the Tulane University Human Research Protection Office. The study was approved by Tulane University’s Institutional Review Board."
+  ],
+  "Version": "1.0.1",
+  "HowToAcknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks."
+}
