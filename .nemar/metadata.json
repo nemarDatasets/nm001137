@@ -1,6 +1,11 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
+  "title": "Stroop and Simon tasks in Musicians and Non-Musicians EEG dataset",
+  "description": "Raw BIDS-formatted EEG recordings from 35 participants, musicians and non-musicians, performing Stroop and Simon interference tasks. The dataset supports investigation of how music training relates to cognitive control and event-related potentials. It comprises 78 BrainVision recordings sampled at 500 Hz, totalling about 21 hours, and is a signal-identical conversion of the original Zenodo release.",
+  "methods_description": "EEG was recorded with a Brain Products system at 500 Hz while participants performed Stroop and Simon tasks. Original BrainVision files were converted to BIDS without altering signal values, and markers were also listed in events.tsv. The study was approved by the Tulane University Institutional Review Board.",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
   "authors": {
     "Velasquez Vasquez, Miguel": {
       "orcid": "0009-0007-3620-8689",
@@ -13,6 +18,29 @@
       ]
     }
   },
+  "keywords": [
+    {
+      "term": "EEG"
+    },
+    {
+      "term": "Stroop task"
+    },
+    {
+      "term": "Simon task"
+    },
+    {
+      "term": "music training"
+    },
+    {
+      "term": "musicians"
+    },
+    {
+      "term": "cognitive control"
+    },
+    {
+      "term": "event-related potentials"
+    }
+  ],
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.22553919",
@@ -35,49 +63,22 @@
       "relation_type": "IsDescribedBy"
     }
   ],
-  "title": "Stroop and Simon tasks in Musicians and Non-Musicians EEG dataset",
-  "license": "CC-BY-4.0",
-  "dataset_type": "raw",
   "resource_type_general": "Dataset",
+  "resource_type_specific": "EEG Dataset",
   "modalities": [
     "eeg"
   ],
-  "resource_type_specific": "EEG Dataset",
   "sizes": [
     "4.97 GB (157 files)"
   ],
   "formats": [
     ".eeg",
     ".json",
+    ".md",
     ".tsv",
     ".vhdr",
     ".vmrk",
     ".yml"
   ],
-  "description": "EEG recordings from musicians and non-musicians performing Stroop and Simon cognitive-conflict tasks, collected at Tulane University. The BIDS dataset contains 78 BrainVision recordings from 35 participant labels, sampled at 500 Hz. It supports investigation of how music training relates to ERP modulation and task performance during conflict tasks.",
-  "methods_description": "EEG was recorded with a Brain Products system at 500 Hz while participants completed Stroop and Simon tasks. Raw BrainVision files were converted to BIDS without altering signal values, and markers are listed in events.tsv.",
-  "keywords": [
-    {
-      "term": "EEG"
-    },
-    {
-      "term": "Stroop task"
-    },
-    {
-      "term": "Simon task"
-    },
-    {
-      "term": "music training"
-    },
-    {
-      "term": "musicians"
-    },
-    {
-      "term": "event-related potentials"
-    },
-    {
-      "term": "cognitive control"
-    }
-  ],
-  "source_hash": "c13f770b592b59dd24999536d69ef386fd48074d03a4d2bf7bdb5d237a2a91cb"
+  "source_hash": "e31cc4f498b294ac021e94b4678e02f00f40bca3248c7a2ef80b67282b4e0e04"
 }
