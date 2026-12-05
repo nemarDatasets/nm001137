@@ -1,0 +1,83 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Velasquez Vasquez, Miguel": {
+      "orcid": "0009-0007-3620-8689",
+      "affiliations": [
+        {
+          "name": "University of New Orleans",
+          "identifier": "https://ror.org/034mtvk83",
+          "scheme": "ROR"
+        }
+      ]
+    }
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.22553919",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.3389/fnhum.2024.1384179",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm001137",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm001137",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    }
+  ],
+  "title": "Stroop and Simon tasks in Musicians and Non-Musicians EEG dataset",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "eeg"
+  ],
+  "resource_type_specific": "EEG Dataset",
+  "sizes": [
+    "4.97 GB (157 files)"
+  ],
+  "formats": [
+    ".eeg",
+    ".json",
+    ".tsv",
+    ".vhdr",
+    ".vmrk",
+    ".yml"
+  ],
+  "description": "EEG recordings from musicians and non-musicians performing Stroop and Simon cognitive-conflict tasks, collected at Tulane University. The BIDS dataset contains 78 BrainVision recordings from 35 participant labels, sampled at 500 Hz. It supports investigation of how music training relates to ERP modulation and task performance during conflict tasks.",
+  "methods_description": "EEG was recorded with a Brain Products system at 500 Hz while participants completed Stroop and Simon tasks. Raw BrainVision files were converted to BIDS without altering signal values, and markers are listed in events.tsv.",
+  "keywords": [
+    {
+      "term": "EEG"
+    },
+    {
+      "term": "Stroop task"
+    },
+    {
+      "term": "Simon task"
+    },
+    {
+      "term": "music training"
+    },
+    {
+      "term": "musicians"
+    },
+    {
+      "term": "event-related potentials"
+    },
+    {
+      "term": "cognitive control"
+    }
+  ],
+  "source_hash": "c13f770b592b59dd24999536d69ef386fd48074d03a4d2bf7bdb5d237a2a91cb"
+}
