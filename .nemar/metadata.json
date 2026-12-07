@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Stroop and Simon tasks in Musicians and Non-Musicians EEG dataset",
-  "description": "Raw BIDS-formatted EEG recordings from 35 participants, musicians and non-musicians, performing Stroop and Simon interference tasks. The dataset supports investigation of how music training relates to cognitive control and event-related potentials. It comprises 78 BrainVision recordings sampled at 500 Hz, totalling about 21 hours, and is a signal-identical conversion of the original Zenodo release.",
-  "methods_description": "EEG was recorded with a Brain Products system at 500 Hz while participants performed Stroop and Simon tasks. Original BrainVision files were converted to BIDS without altering signal values, and markers were also listed in events.tsv. The study was approved by the Tulane University Institutional Review Board.",
+  "description": "EEG recorded from musicians and non-musicians performing visual Stroop and Simon tasks, collected to examine how music training relates to cognitive control and late event-related potential modulation. The BIDS dataset contains 76 BrainVision recordings (about 21 hours) from 33 participant folders, with 32 EEG channels plus 3 accelerometer channels sampled at 500 Hz. It was converted from the original Zenodo release, and the EEG data files are byte-identical to the upstream files.",
+  "methods_description": "EEG was recorded with a BrainVision LiveAmp system (32 EEG channels plus 3 accelerometer channels, 500 Hz) while participants performed a visual Stroop task and a visual Simon task. Event markers from the BrainVision files were converted to BIDS events.tsv files.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -35,10 +35,10 @@
       "term": "musicians"
     },
     {
-      "term": "cognitive control"
+      "term": "event-related potentials"
     },
     {
-      "term": "event-related potentials"
+      "term": "cognitive control"
     }
   ],
   "related_identifiers": [
@@ -69,7 +69,7 @@
     "eeg"
   ],
   "sizes": [
-    "4.97 GB (157 files)"
+    "4.97 GB (227 files)"
   ],
   "formats": [
     ".eeg",
@@ -80,5 +80,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "e31cc4f498b294ac021e94b4678e02f00f40bca3248c7a2ef80b67282b4e0e04"
+  "source_hash": "a9a8d0ebd52d3714281f261a8953d4848a413fd4d9a874e3e7de77eac86db937"
 }
