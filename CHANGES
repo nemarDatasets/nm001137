@@ -1,3 +1,9 @@
+1.0.2 2026-12-07
+  - Corrected subject, task and acquisition labels and the README. The two recordings with id 999, outside the participant ids 101-133 (sub-999 and sub-Simon999, 0.17 h; the latter had the invented task label 'recording') were removed; 33 participant labels remain (sub-101 to sub-133), as in the upstream archive.
+  - The upstream block letter A-E in file names such as SimonA_101 is now the acq- entity (task-simon_acq-A) instead of 11 separate task labels; task labels are now only simon and stroop. All 76 recordings were renamed together with their .vhdr/.vmrk file references, TaskName, events, channels and scans files; the .eeg data files are unchanged.
+  - README rewritten: participant, recording and hour counts (76 recordings, 20.995 h), where labels come from, what was anonymised and left out, and the paper's 33 recruited / 23 analysed participants.
+  - Version in dataset_description.json set to 1.0.2 (was 1.0.1).
+
 1.0.1 2026-12-05
   - normalized SourceDatasets DOI to bare identifier.
   - added README citation section.
