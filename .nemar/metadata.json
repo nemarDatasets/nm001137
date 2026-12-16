@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Stroop and Simon tasks in Musicians and Non-Musicians EEG dataset",
-  "description": "EEG recorded from musicians and non-musicians performing visual Stroop and Simon tasks, collected to examine how music training relates to cognitive control and late event-related potential modulation. The BIDS dataset contains 76 BrainVision recordings (about 21 hours) from 33 participant folders, with 32 EEG channels plus 3 accelerometer channels sampled at 500 Hz. It was converted from the original Zenodo release, and the EEG data files are byte-identical to the upstream files.",
-  "methods_description": "EEG was recorded with a BrainVision LiveAmp system (32 EEG channels plus 3 accelerometer channels, 500 Hz) while participants performed a visual Stroop task and a visual Simon task. Event markers from the BrainVision files were converted to BIDS events.tsv files.",
+  "description": "Raw BIDS EEG recordings from musicians and non-musicians performing visual Stroop and Simon tasks. Data were acquired with a 32-channel BrainVision LiveAmp system plus 3 accelerometer channels at 500 Hz. The deposit contains 76 recordings from 33 participant ids (about 21 hours in total), converted from the original Zenodo release that accompanies a study of music training and late ERP modulation during the Simon task.",
+  "methods_description": "EEG was recorded with a BrainVision LiveAmp (32 EEG channels, 3 accelerometer channels, 500 Hz) while participants performed a visual Stroop task and a visual Simon task. Original BrainVision files were renamed to BIDS names, with header comments cleared and segment timestamps anonymized, and events were derived from the markers.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -80,5 +80,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "a9a8d0ebd52d3714281f261a8953d4848a413fd4d9a874e3e7de77eac86db937"
+  "source_hash": "15bf79381622137d7dfe801b55fe945be37a0efb3057ac9dcfa72078ff770ca1"
 }
